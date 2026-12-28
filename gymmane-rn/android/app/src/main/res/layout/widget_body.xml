@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Muscle-map widget, matching lib/widgets/home_widget_views.dart
+  BodyWidgetView: a title, four legend swatches and the window length, over
+  Flutter's body art coloured by how hard each muscle has been worked.
+
+  Flutter draws the art with a CustomPainter, filling every path from
+  body_svg.dart on one canvas. RemoteViews cannot paint, so each layer is its
+  own ImageView over a vector drawable generated from that same path data, and
+  the provider tints each with setColorFilter. Sixteen layers: the body
+  outline, its highlights, then one per muscle. They share a viewport and a
+  fitCenter scale, so they register exactly as the single canvas does.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/body_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_card_24"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/body_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_text"
+            android:text="Muscle map" />
+
+        <ImageView
+            android:id="@+id/body_chip_1"
+            android:layout_width="12dp"
+            android:layout_height="6dp"
+            android:layout_marginStart="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_chip"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_chip_2"
+            android:layout_width="12dp"
+            android:layout_height="6dp"
+            android:layout_marginStart="3dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_chip"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_chip_3"
+            android:layout_width="12dp"
+            android:layout_height="6dp"
+            android:layout_marginStart="3dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_chip"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_chip_4"
+            android:layout_width="12dp"
+            android:layout_height="6dp"
+            android:layout_marginStart="3dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/body_chip"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/body_days"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textSize="10.5sp"
+            android:textColor="@color/widget_text_secondary"
+            android:text="7d" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <ImageView
+            android:id="@+id/body_base_main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_base_main"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_base_lite"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_base_lite"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_biceps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_biceps"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_forearm"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_forearm"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_chest"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_chest"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_triceps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_triceps"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_abdomen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_abdomen"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_obliques"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_obliques"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_quads"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_quads"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_shoulders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_shoulders"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_calves"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_calves"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_trapezius"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_trapezius"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_back"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_back"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_lowerback"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_lowerback"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_hamstrings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_hamstrings"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/body_m_glutes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/body_m_glutes"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+</LinearLayout>

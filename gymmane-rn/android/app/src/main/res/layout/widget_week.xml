@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Week widget, matching lib/widgets/home_widget_views.dart WeekWidgetView.
+
+  Flutter renders that view to a PNG; this draws it with native RemoteViews so
+  the port takes no graphics-engine dependency. Dart's numbers are kept:
+    card radius 24, padding 18
+    "THIS WEEK" 10.5sp w700 letterSpacing 1.2 in gc.textTertiary
+    count 30sp w800 in gc.text, "/goal" 16sp w700 in gc.textSecondary
+    goal ring 30dp, stroke 4, track gc.bgRaised2, sweep gc.accent
+    day dots 32dp, gc.ember when done with a 17dp check in gc.onEmber,
+    otherwise gc.bgRaised2; the initial above at 10sp w700
+
+  Known difference: a RemoteViews TextView cannot take a custom typeface, so
+  the text renders in the system font rather than the app's Nunito.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/week_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_card_24"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/week_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.11"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="THIS WEEK" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:baselineAligned="true">
+
+                <TextView
+                    android:id="@+id/week_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/widget_text"
+                    android:text="0" />
+
+                <TextView
+                    android:id="@+id/week_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/widget_text_secondary"
+                    android:text="/4" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/week_ring"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/widget_goal_ring" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="M" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_0"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_0"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="T" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_1"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_1"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="W" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_2"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_2"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="T" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_3"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_3"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="F" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_4"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_4"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="S" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_5"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_5"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/week_initial_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="S" />
+
+            <FrameLayout
+                android:id="@+id/week_dot_6"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/widget_dot_idle">
+
+                <ImageView
+                    android:id="@+id/week_check_6"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_widget_check"
+                    android:tint="@color/widget_on_ember"
+                    android:contentDescription="done" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stats widget, matching lib/widgets/home_widget_views.dart StatsWidgetView:
+  a flame and "Streak", the streak itself large, then two chips for the week's
+  sessions and the goal percentage.
+
+  Flutter renders that view to a PNG; this draws it with RemoteViews. Dart's
+  numbers: card radius 24, padding 16, flame 16sp, label 14sp w700 in gc.text,
+  streak 46sp w800, unit 14sp in gc.textSecondary, chips 44dp tall in
+  gc.bgRaised2 at radius 12 with a 16sp w700 value.
+
+  Known difference: a RemoteViews TextView cannot take a custom typeface, so
+  the text is the system font rather than the app's Nunito.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/stats_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_card_24"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_widget_flame"
+            android:tint="@color/widget_accent"
+            android:contentDescription="streak" />
+
+        <TextView
+            android:id="@+id/stats_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_text"
+            android:text="Streak" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal"
+        android:gravity="bottom"
+        android:baselineAligned="true">
+
+        <TextView
+            android:id="@+id/stats_streak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="46sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_text"
+            android:includeFontPadding="false"
+            android:text="0" />
+
+        <TextView
+            android:id="@+id/stats_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginBottom="6dp"
+            android:textSize="14sp"
+            android:textColor="@color/widget_text_secondary"
+            android:text="days" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:background="@drawable/widget_chip"
+            android:paddingHorizontal="9dp">
+
+            <TextView
+                android:id="@+id/stats_week_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text"
+                android:text="0" />
+
+            <TextView
+                android:id="@+id/stats_week_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="10sp"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="This week" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:background="@drawable/widget_chip"
+            android:paddingHorizontal="9dp">
+
+            <TextView
+                android:id="@+id/stats_goal_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/widget_text"
+                android:text="0%" />
+
+            <TextView
+                android:id="@+id/stats_goal_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="10sp"
+                android:textColor="@color/widget_text_tertiary"
+                android:text="Goal" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

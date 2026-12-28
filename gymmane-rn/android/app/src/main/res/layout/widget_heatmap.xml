@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Heatmap widget, matching lib/widgets/home_widget_views.dart
+  HeatmapWidgetView: "GymMane" with the streak beside a flame, then a grid of
+  day cells coloured by training volume.
+
+  Flutter renders that view to a PNG and sizes the grid to the widget at
+  runtime — 7 rows by however many columns fit, 22 of them at its own 320x150
+  default. RemoteViews can neither measure nor build views, so one fixed grid
+  has to serve every placement, and it is declared here as 7 x 13.
+
+  The cells are a fixed 15dp square rather than weighted, and the grid is
+  centred. Weights would stretch each cell to the host's box — at the 4x2 an
+  Android home grid actually gives, that turns Flutter's squares into 1:2 bars.
+  A grid that does not quite reach the edges is the smaller deviation.
+
+  Two RemoteViews rules are at work: every cell is an ImageView, not a View,
+  because RemoteViews inflates only a fixed set of view types and View is not
+  one of them; and the cell is tinted with setColorFilter over a rounded white
+  shape, because setBackgroundColor would replace that shape with a square
+  ColorDrawable and lose Flutter's 2.5 radius.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/heat_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_card_24"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/heat_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_text"
+            android:text="GymMane" />
+
+        <ImageView
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:src="@drawable/ic_widget_flame"
+            android:tint="@color/widget_accent"
+            android:contentDescription="streak" />
+
+        <TextView
+            android:id="@+id/heat_streak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_accent"
+            android:text="0" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_0_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_0_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_1_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_1_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_2_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_2_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_3_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_3_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_4_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_4_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_5_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_5_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_6_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_6_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_7_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_7_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_8_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_8_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_9_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_9_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_10_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_10_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_11_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_11_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/heat_12_0"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_1"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_2"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_3"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_4"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_5"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/heat_12_6"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_margin="1.5dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/heat_cell"
+                android:contentDescription="@null" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

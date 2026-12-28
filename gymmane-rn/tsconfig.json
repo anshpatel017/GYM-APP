@@ -1,0 +1,26 @@
+{
+  "comment": "App typecheck config (RN + web). Extends Expo's base and layers the strict flags used across the core. Node tests compile under tsconfig.jest.json instead.",
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": [
+        "src/*"
+      ]
+    }
+  },
+  "include": [
+    "App.tsx",
+    "index.ts",
+    "src/**/*",
+    "tests/**/*"
+  ]
+}

@@ -1,0 +1,14 @@
+﻿_jdk17/
+node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+dist/
+.expo/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.log

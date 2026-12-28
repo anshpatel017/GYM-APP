@@ -1,0 +1,54 @@
+# ---- dependencies ----
+node_modules/
+
+# ---- JS / Expo / Metro build output ----
+coverage/
+dist/
+dist-v*/
+dist-web*/
+build-output/
+web-build/
+.expo/
+.metro-health-check*
+*.tsbuildinfo
+
+# ---- Android build output ----
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+android/app/release/
+*.apk
+*.aab
+*.hprof
+
+# ---- env ----
+.env
+.env.local
+.env.*.local
+
+# ---- machine-specific ----
+# holds this machine's sdk.dir / ndk.dir
+android/local.properties
+
+# ---- logs & scratch ----
+*.log
+android/build-*.txt
+android/emu*.log
+.tmp_*
+
+# ---- emulator screenshots from native testing ----
+android/launch-*.png
+
+# ---- editor / OS ----
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# ---- Never commit signing material ----
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist

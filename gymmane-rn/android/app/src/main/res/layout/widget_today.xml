@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Today widget, matching lib/widgets/home_widget_views.dart TodayWidgetView.
+
+  Flutter renders that view to a PNG and blits it; this draws the same thing
+  with native RemoteViews so the port needs no graphics-engine dependency.
+  Dart's proportions are kept against a 110dp side (a 2x2 cell):
+    card radius   side*0.30  = 33dp
+    circle        side*0.62  = 68dp
+    circle border side*0.035 = 4dp
+    check icon    side*0.34  = 37dp
+    coffee icon   side*0.24  = 26dp
+    dumbbell      side*0.22  = 24dp
+
+  RemoteViews cannot resize a view at runtime, so each icon is its own
+  fixed-size ImageView and the provider shows exactly one.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/today_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card">
+
+    <FrameLayout
+        android:id="@+id/today_circle"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_circle_idle">
+
+        <ImageView
+            android:id="@+id/today_check"
+            android:layout_width="37dp"
+            android:layout_height="37dp"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:src="@drawable/ic_widget_check"
+            android:tint="@color/widget_bg_raised"
+            android:contentDescription="GymMane" />
+
+        <ImageView
+            android:id="@+id/today_coffee"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:src="@drawable/ic_widget_coffee"
+            android:tint="@color/widget_sage"
+            android:contentDescription="GymMane" />
+
+        <ImageView
+            android:id="@+id/today_dumbbell"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:visibility="visible"
+            android:src="@drawable/ic_widget_dumbbell"
+            android:tint="@color/widget_text_tertiary"
+            android:contentDescription="GymMane" />
+    </FrameLayout>
+</FrameLayout>

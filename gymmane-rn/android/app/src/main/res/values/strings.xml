@@ -1,0 +1,5 @@
+<resources>
+  <!-- Distinct from the Flutter build's "GymMane" so the two are tellable
+       apart on the launcher while they run side by side. -->
+  <string name="app_name">GymMane RN</string>
+</resources>

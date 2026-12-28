@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dart's CircularProgressIndicator at 30dp, strokeWidth 4, round cap:
+  a bgRaised2 track with an accent sweep. RemoteViews can drive a ProgressBar,
+  so this is its progressDrawable.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape
+            android:shape="ring"
+            android:innerRadiusRatio="3.4"
+            android:thicknessRatio="7.5"
+            android:useLevel="false">
+            <solid android:color="@color/widget_bg_raised2" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate
+            android:fromDegrees="270"
+            android:toDegrees="270"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape
+                android:shape="ring"
+                android:innerRadiusRatio="3.4"
+                android:thicknessRatio="7.5"
+                android:useLevel="true">
+                <solid android:color="@color/widget_accent" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

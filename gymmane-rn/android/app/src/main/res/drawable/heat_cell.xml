@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One heatmap cell. Flutter draws the cells with a 2.5 radius and fills them
+  with a colour; a RemoteViews setBackgroundColor would replace this shape with
+  a square ColorDrawable, so the cell is a white rounded square that the
+  provider tints with setColorFilter instead.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="2.5dp" />
+    <solid android:color="#FFFFFFFF" />
+</shape>

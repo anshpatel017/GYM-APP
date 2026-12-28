@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "GymMane RN",
+    "slug": "gymmane",
+    "version": "1.4.0",
+    "orientation": "portrait",
+    "scheme": "gymmane",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.gymmane.app.rn",
+      "versionCode": 5,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon/ic_fg_1024.png",
+        "backgroundColor": "#0C0B0A"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "USE_EXACT_ALARM",
+        "VIBRATE",
+        "USE_FULL_SCREEN_INTENT",
+        "RECEIVE_BOOT_COMPLETED",
+        "WAKE_LOCK"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.gymmane.app.PLACEHOLDER",
+      "deploymentTarget": "15.0",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "GymMane uses the camera for progress photos and workout stickers. Photos stay on your device.",
+        "NSPhotoLibraryUsageDescription": "GymMane adds exercise media and progress photos from your library. They stay on your device.",
+        "NSPhotoLibraryAddUsageDescription": "GymMane saves shareable workout cards to your photo library."
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "icon": "./assets/icon/ic_1024.png",
+    "splash": {
+      "image": "./assets/icon/ic_fg_1024.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C0B0A"
+    }
+  }
+}

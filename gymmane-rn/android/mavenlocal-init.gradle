@@ -1,0 +1,9 @@
+// ADD mavenLocal to every project's repositories (incl. the RN gradle-plugin
+// included build) so the large kotlin-compiler-embeddable jar resolves from ~/.m2.
+// Does NOT touch dependencyResolutionManagement, so Maven Central stays in place
+// for all the other (small) artifacts.
+allprojects {
+    repositories {
+        mavenLocal()
+    }
+}

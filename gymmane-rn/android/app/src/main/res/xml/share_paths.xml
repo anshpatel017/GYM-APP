@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one folder our own FileProvider exposes: the share staging area in
+     the cache, written by ViewShotModule. Nothing else in the app is
+     reachable through this authority. -->
+<paths>
+    <cache-path name="gymmane-share" path="share/"/>
+</paths>

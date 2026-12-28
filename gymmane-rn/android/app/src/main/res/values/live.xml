@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied from the Flutter app's res/values/live.xml so the live workout
+     notification tints exactly as it does there. -->
+<resources>
+    <color name="live_accent">#9E4E27</color>
+    <color name="live_done">#3D7A52</color>
+    <color name="live_pause">#9A6A12</color>
+</resources>

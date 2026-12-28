@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dart _chip: a 44dp gc.bgRaised2 panel, radius 12. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_bg_raised2" />
+    <corners android:radius="12dp" />
+</shape>

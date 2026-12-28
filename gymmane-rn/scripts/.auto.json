@@ -1,0 +1,8 @@
+{
+ "bumpSessionReps": "bumpReps",
+ "bumpSessionWeight": "bumpWeight",
+ "deleteSession": "delete",
+ "sessionRoutine": "routine",
+ "sessionTitle": "title",
+ "startRoutine": "startRoutineSession"
+}
